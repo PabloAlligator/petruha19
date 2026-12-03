@@ -28,7 +28,7 @@
   const intro=panels[0], poster=intro.querySelector('.film-poster'),canvas=intro.querySelector('.film-canvas'),ctx=canvas.getContext('2d',{alpha:false});
   function setPoster(src){poster.src=src;}
   const copies=[...intro.querySelectorAll('[data-intro-copy]')],rows=[...panels[1].querySelectorAll('li')],steps=[...panels[3].querySelectorAll('[data-film-step]')];
-  const workRoot=stage.querySelector('[data-film-works]'),prev=stage.querySelector('[data-work-prev]'),next=stage.querySelector('[data-work-next]'),counter=stage.querySelector('[data-work-counter]');
+  const workRoot=stage.querySelector('[data-film-works]'),prev=stage.querySelector('[data-work-prev]'),next=stage.querySelector('[data-work-next]'),counter=stage.querySelector('[data-work-counter]'),controls=stage.querySelector('[data-work-controls]'),workLink=stage.querySelector('[data-work-link]');
   const lead=document.querySelector('#lead');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),connection=navigator.connection;
   const frames=new Map(),pending=new Set(),failures=new Set();let enabled=false,failed=false,desired=0,drawn=-1,lastY=0,direction=1,raf=0,active=-1,workIndex=0,workItems=[],marks=[],unit=0;
@@ -39,10 +39,20 @@
   function pump(){if(!enabled||document.hidden||active!==0)return;const candidates=[desired];for(const d of [4,8,16,24,32,48])candidates.push(desired+d*direction,desired-d*direction);for(let d=1;d<=18;d++)candidates.push(desired+d*direction,desired-d*direction);for(const i of candidates){if(pending.size>=6)break;load(i);}}
   function make(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
   function image(src,alt){const img=make('img');img.src=src;img.alt=alt;img.decoding='async';return img;}
-  function buildWork(w){const el=make('article','film-work');const media=make('div','film-work-media');for(const [key,label] of [['after','После'],['before','До']]){const figure=make('figure');figure.append(image(w[key].imagePath,w[key].alt||`${w.car||w.title} — ${label}`),make('figcaption','',label));media.append(figure);}const copy=make('div','film-work-copy');copy.append(make('h3','',w.car||w.title),make('span','film-work-service',w.service),make('p','',w.shortDescription||w.title));const link=make('a','film-button','Смотреть работу');link.href=`/portfolio/${encodeURIComponent(w.slug)}`;copy.append(link);el.append(media,make('div','film-shade'),copy);return el;}
-  async function loadWorks(){try{const r=await fetch('/api/works?limit=3&featured=true',{headers:{Accept:'application/json'}});if(!r.ok)throw Error('works');const d=await r.json();const works=(Array.isArray(d.items)?d.items:[]).filter(w=>w.after?.imagePath&&w.before?.imagePath&&w.slug).slice(0,3);if(!works.length){workRoot.querySelector('[role=status]').textContent='Новые работы скоро появятся.';return;}workItems=works.map(buildWork);workRoot.replaceChildren(...workItems);request();}catch{workRoot.querySelector('[role=status]').textContent='Не удалось загрузить работы. Откройте портфолио или обновите страницу.';}finally{syncWorks(0);request();}}
+  function buildWork(w){
+    const el=make('article','film-work'),media=make('div','film-work-media');
+    for(const [key,label] of [['after','После'],['before','До']]){
+      const figure=make('figure'),img=make('img'),missing=make('span','film-work-missing','Фото недоступно');
+      missing.hidden=true;img.alt=w[key].alt||`${w.car||w.title} — ${label}`;img.decoding='async';
+      img.addEventListener('error',()=>{img.hidden=true;missing.hidden=false;},{once:true});
+      figure.append(img,missing,make('figcaption','',label));media.append(figure);img.src=w[key].imagePath;
+    }
+    const copy=make('div','film-work-copy');copy.append(make('h3','',w.title||w.car),make('p','',w.shortDescription||w.service||w.car));
+    const link=make('a','film-button film-work-static-link','Смотреть работу');link.href=`/portfolio/${encodeURIComponent(w.slug)}`;copy.append(link);el.dataset.href=link.getAttribute('href');el.append(media,copy);return el;
+  }
+  async function loadWorks(){try{const r=await fetch('/api/works?limit=5&featured=true',{headers:{Accept:'application/json'}});if(!r.ok)throw Error('works');const d=await r.json();const works=(Array.isArray(d.items)?d.items:[]).filter(w=>w.after?.imagePath&&w.before?.imagePath&&w.slug).slice(0,5);if(!works.length){workRoot.querySelector('[role=status]').textContent='Новые работы скоро появятся.';return;}workItems=works.map(buildWork);workRoot.replaceChildren(...workItems);request();}catch{workRoot.querySelector('[role=status]').textContent='Не удалось загрузить работы. Откройте портфолио или обновите страницу.';}finally{syncWorks(0);request();}}
   function itemState(el,opacity,current){el.style.setProperty('--item-opacity',opacity);el.style.setProperty('--item-visibility',opacity>0?'visible':'hidden');el.classList.toggle('is-current',current);el.inert=!current;}
-  function syncWorks(i){workIndex=i;prev.disabled=i<=0||!workItems.length;next.disabled=i>=workItems.length-1;counter.textContent=workItems.length?`${i+1} / ${workItems.length}`:'';}
+  function syncWorks(i){workIndex=i;prev.disabled=i<=0||!workItems.length;next.disabled=i>=workItems.length-1;const multiple=workItems.length>1;controls.hidden=!multiple;counter.hidden=!multiple;counter.textContent=multiple?`${i+1} / ${workItems.length}`:'';workLink.hidden=!enabled||!workItems[i];if(workItems[i])workLink.href=workItems[i].dataset.href;else workLink.removeAttribute('href');}
   function setSteps(items,p){if(!items.length)return 0;const current=stepAt(p,items.length);items.forEach((e,i)=>itemState(e,stepBlend(p,i,items.length),i===current));return current;}
   function render(){raf=0;if(!enabled)return;const y=scrollY;if(y!==lastY)direction=y>lastY?1:-1;lastY=y;const t=clamp(-timeline.getBoundingClientRect().top/unit,0,TOTAL);const i=chapterAt(t);active=i;timeline.dataset.chapter=chapters[i].id;timeline.dataset.position=t.toFixed(3);document.body.dataset.filmChapter=timeline.getBoundingClientRect().bottom>=unit?chapters[i].id:'lead';
     panels.forEach((el,j)=>{const c=chapters[j],alpha=blend(t,c.start,c.end);el.style.setProperty('--film-opacity',alpha);el.style.setProperty('--film-visibility',alpha>0?'visible':'hidden');el.style.setProperty('--film-rise',`${(1-alpha)*26}px`);el.classList.toggle('is-active',j===i);el.inert=j!==i;});
@@ -59,6 +69,9 @@
   function scrollToTime(t){window.scrollTo({top:scrollY+timeline.getBoundingClientRect().top+t*unit,behavior:reduced.matches?'instant':'smooth'});}
   function changeWork(d){if(!workItems.length)return;const i=clamp(workIndex+d,0,workItems.length-1);if(enabled)scrollToTime(4.7+2.4*(i+.5)/workItems.length);else{workItems[i].scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});syncWorks(i);}}
   prev.addEventListener('click',()=>changeWork(-1));next.addEventListener('click',()=>changeWork(1));
+  let swipe=null;workRoot.addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length===1?{x:t.clientX,y:t.clientY}:null;},{passive:true});
+  workRoot.addEventListener('touchcancel',()=>{swipe=null;},{passive:true});
+  workRoot.addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;swipe=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)changeWork(dx<0?1:-1);},{passive:true});
   // Optional tools are dialogs, not additional chapters in the film.
   function openDialog(id){const dialog=document.getElementById(id);if(!dialog?.showModal)return;const iframe=dialog.querySelector('iframe[data-src]');if(iframe&&!iframe.src)iframe.src=iframe.dataset.src;if(!dialog.open)dialog.showModal();}
   document.addEventListener('click',e=>{const btn=e.target.closest('[data-open-dialog]');if(btn){e.preventDefault();openDialog(btn.dataset.openDialog);return;}const close=e.target.closest('[data-close-dialog]');if(close){close.closest('dialog').close();return;}const a=e.target.closest('a[href="#paint-demo"]');if(a){e.preventDefault();openDialog('paint-dialog');}});

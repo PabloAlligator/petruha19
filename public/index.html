@@ -154,7 +154,7 @@
         ]
       }
     </script>
-<link href="/site/css/customs-v2.css" rel="stylesheet"/><link href="/site/css/cinematic.css" rel="stylesheet"/><link href="/site/css/scroll-motion.css?v=4" rel="stylesheet"/><link as="image" href="/site/img/motion/frames/000.webp" media="(prefers-reduced-motion: no-preference)" rel="preload"/></head>
+<link href="/site/css/customs-v2.css" rel="stylesheet"/><link href="/site/css/cinematic.css" rel="stylesheet"/><link href="/site/css/scroll-motion.css?v=6" rel="stylesheet"/><link as="image" href="/site/img/motion/frames/000.webp" media="(prefers-reduced-motion: no-preference)" rel="preload"/></head>
 <body class="customs-v2 index-v2 full-motion-home">
 <header class="header">
 <div class="header__inner">
@@ -223,9 +223,19 @@
 <div class="film-services-copy film-copy"><h2 id="services-title">Наши услуги</h2><ul class="film-service-list"><li><a data-service="Полный окрас" href="#lead"><strong>Полный окрас</strong><span>Профессиональная покраска автомобиля целиком</span></a></li><li><a data-service="Локальный ремонт" href="#lead"><strong>Локальный ремонт</strong><span>Устранение сколов, царапин и локальных повреждений</span></a></li><li><a data-service="Подбор цвета" href="#lead"><strong>Подбор цвета</strong><span>Подбор оттенка по коду или образцу</span></a></li><li><a data-service="Покраска элемента" href="#lead"><strong>Покраска элемента</strong><span>Окраска двери, крыла, капота или бампера</span></a></li><li><a data-service="Восстановление после ДТП" href="#lead"><strong>Восстановление после ДТП</strong><span>Ремонт кузова с последующей окраской</span></a></li><li><a data-service="Покраска дисков" href="#lead"><strong>Покраска дисков</strong><span>Реставрация и изменение цвета дисков</span></a></li></ul><div class="film-actions"><a class="film-button film-primary" href="#lead">Оставить заявку</a><a class="film-button" data-open-dialog="paint-dialog" href="#paint-demo">Подобрать цвет</a></div></div>
 </section>
 <section aria-labelledby="works-preview-title" class="film-chapter film-works" data-chapter="works" id="works-preview">
-<div class="film-work-scenes" data-film-works=""><div class="film-work-empty"><img alt="" class="film-bg" src="/site/img/how-work/works-bg.webp"/><div class="film-shade"></div><p role="status">Загружаем работы…</p></div></div>
-<div class="film-chapter-heading"><h2 id="works-preview-title">Наши работы</h2><span data-work-counter=""></span></div>
-<div class="film-works-actions film-actions"><a class="film-button film-primary" href="/portfolio">Все работы</a><button class="film-button" data-open-dialog="compare-dialog" type="button">Сравнить до и после</button><button class="film-button film-work-nav" data-work-prev="" type="button">Назад</button><button class="film-button film-work-nav" data-work-next="" type="button">Далее</button></div>
+<img alt="" class="film-bg film-works-bg" decoding="async" src="/site/img/how-work/works-bg.webp"/><div class="film-shade"></div>
+<div class="film-works-shell">
+  <div class="film-works-intro">
+    <div class="film-chapter-heading"><h2 id="works-preview-title">Наши работы</h2></div>
+    <p class="film-works-description">Посмотрите, как меняются автомобили после кузовного ремонта и покраски.</p>
+    <div class="film-works-actions film-actions"><a class="film-button film-primary" href="/portfolio">Все работы</a><a class="film-button" data-work-link hidden>Смотреть работу</a></div>
+  </div>
+  <div class="film-works-slider" aria-label="Примеры выполненных работ">
+    <div class="film-works-counter" data-work-counter="" hidden></div>
+    <div class="film-work-scenes" data-film-works=""><div class="film-work-empty"><p role="status">Загружаем работы…</p></div></div>
+    <div class="film-work-controls" data-work-controls hidden><button class="film-button film-work-nav" data-work-prev="" type="button" aria-label="Предыдущая работа" disabled><span aria-hidden="true">‹</span></button><button class="film-button film-work-nav" data-work-next="" type="button" aria-label="Следующая работа" disabled><span aria-hidden="true">›</span></button></div>
+  </div>
+</div>
 </section>
 <section aria-labelledby="process-title" class="film-chapter film-process" data-chapter="process" id="process">
 <div class="film-process-scenes"><article class="film-step" data-film-step=""><img alt="Диагностика" class="film-bg" decoding="async" src="/site/img/how-work/one.webp"/><div class="film-shade"></div><div class="film-step-copy"><span class="film-step-number">01 / 04</span><h3>Диагностика</h3><p>Проверяем состояние кузова и выявляем дефекты.</p></div></article><article class="film-step" data-film-step=""><img alt="Подготовка" class="film-bg" decoding="async" src="/site/img/how-work/two.webp"/><div class="film-shade"></div><div class="film-step-copy"><span class="film-step-number">02 / 04</span><h3>Подготовка</h3><p>Шлифуем, выравниваем поверхность и грунтуем.</p></div></article><article class="film-step" data-film-step=""><img alt="Покраска" class="film-bg" decoding="async" src="/site/img/how-work/three.webp"/><div class="film-shade"></div><div class="film-step-copy"><span class="film-step-number">03 / 04</span><h3>Покраска</h3><p>Наносим материалы и соблюдаем технологию окраса.</p></div></article><article class="film-step" data-film-step=""><img alt="Контроль и выдача" class="film-bg" decoding="async" src="/site/img/how-work/four.webp"/><div class="film-shade"></div><div class="film-step-copy"><span class="film-step-number">04 / 04</span><h3>Контроль и выдача</h3><p>Проверяем цвет, покрытие и итоговый внешний вид.</p></div></article></div><div class="film-chapter-heading"><h2 id="process-title">Как мы работаем</h2></div>
@@ -345,5 +355,5 @@
 </nav>
 
 <script defer="" src="/site/js/main.js"></script>
-<script defer="" src="/site/js/scroll-motion.js?v=4"></script></body>
+<script defer="" src="/site/js/scroll-motion.js?v=6"></script></body>
 </html>

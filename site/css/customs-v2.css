@@ -138,7 +138,7 @@ body.customs-v2 {
 .customs-v2 .footer__contacts{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .customs-v2 .footer__bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin:0;padding:18px 0 0;border-top:1px solid var(--v2-border);color:var(--v2-muted);font:400 12px/1.6 Arial,sans-serif}
 .customs-v2 .footer__bottom p,.customs-v2 .footer__policy{margin:0;color:var(--v2-muted);font:inherit;text-transform:none;letter-spacing:0}
-.customs-v2 .floating-actions__button{border-radius:8px;width:48px;height:48px;box-shadow:0 4px 16px #0005}
+.customs-v2 .floating-actions__button{border-radius:50%;width:48px;height:48px;box-shadow:0 4px 16px #0005}
 /* Catalog and individual jobs */
 .customs-v2 .portfolio-page,.customs-v2 .work-detail,.customs-v2 .legal-page{padding:clamp(120px,11vw,160px) var(--v2-gutter) 80px;width:100%;max-width:calc(var(--v2-max) + 2 * var(--v2-gutter));margin:auto;min-height:75vh}
 .customs-v2 .portfolio-hero{display:block;min-height:0;padding:0 0 36px;background:none;border:0}
