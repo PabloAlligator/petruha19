@@ -6,7 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js",
+    "dev": "node --watch server.js",
     "check": "node --check server.js && node --check routes/api.routes.js && node --check routes/public.routes.js && node --check routes/auth.routes.js && node --check routes/admin.routes.js && node --check routes/admin-api.routes.js && node --check routes/admin-works.routes.js && node --check middleware/auth.js && node --check middleware/error-handler.js && node --check lib/prisma.js && node --check lib/admin-auth.js && node --check lib/upload.js && node --check services/mail.service.js && node --check scripts/create-admin.js && node --check site/js/main.js && node --check site/js/portfolio.js && node --check site/js/work.js && node --check site/js/admin/common.js && node --check site/js/admin/login.js && node --check site/js/admin/dashboard.js && node --check site/js/admin/leads.js && node --check site/js/admin/works.js && node --check site/js/admin/work-edit.js",
     "admin:create": "node scripts/create-admin.js",
     "db:generate": "prisma generate",
@@ -23,12 +23,11 @@
     "express-rate-limit": "^8.2.1",
     "helmet": "^8.1.0",
     "multer": "^2.0.2",
-    "nodemailer": "^9.0.1",
-    "sharp": "0.35.3",
+    "nodemailer": "10.6.3",
+    "sharp": "0.35.6",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11",
     "prisma": "6.19.3",
     "sass": "^1.102.0"
   },
