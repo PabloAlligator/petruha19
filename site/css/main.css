@@ -1196,7 +1196,7 @@ body.menu-open {
   position: absolute;
   inset: -34px;
   z-index: 1;
-  background: url("../img/hero.png") center/cover no-repeat;
+  background: url("../img/hero.webp") center/cover no-repeat;
   filter: brightness(1) contrast(1.06) saturate(1.04);
   transform: translate3d(calc(var(--hero-x) * -0.12), calc(var(--hero-y) * -0.08), 0) scale(1.045);
   will-change: transform;

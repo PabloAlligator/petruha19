@@ -55,12 +55,25 @@
     meta.append(duration, location);
     const details = document.createElement('span');
     details.className = 'portfolio-work__link';
-    details.textContent = 'Смотреть работу →';
+    details.textContent = 'Смотреть работу';
     body.append(service, title, text, meta, details);
     card.append(media, body);
     return card;
   }
 
+  const search = document.querySelector('[data-work-search]');
+  const filter = document.querySelector('[data-work-filter]');
+  let allWorks = [];
+  function render() {
+    const term = (search?.value || '').trim().toLocaleLowerCase('ru');
+    const service = filter?.value || '';
+    const items = allWorks.filter(work => (!service || work.service === service) && [work.car,work.title,work.service].join(' ').toLocaleLowerCase('ru').includes(term));
+    grid.replaceChildren(...items.map(createCard));
+    empty.hidden = items.length > 0;
+    empty.textContent = allWorks.length ? 'По вашему запросу ничего не найдено.' : 'Опубликованные работы скоро появятся.';
+  }
+  search?.addEventListener('input',render);
+  filter?.addEventListener('change',render);
   async function load() {
     try {
       const response = await fetch('/api/works?limit=50', {
@@ -69,8 +82,9 @@
       if (!response.ok) throw new Error('works_error');
       const payload = await response.json();
       const items = Array.isArray(payload.items) ? payload.items : [];
-      grid.replaceChildren(...items.map(createCard));
-      empty.hidden = items.length > 0;
+      allWorks = items.filter(w => w.after?.imagePath && w.before?.imagePath);
+      if (filter) [...new Set(allWorks.map(w=>w.service).filter(Boolean))].sort().forEach(service=>filter.add(new Option(service,service)));
+      render();
     } catch {
       empty.hidden = false;
       empty.textContent = 'Не удалось загрузить работы. Обновите страницу чуть позже.';
