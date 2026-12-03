@@ -1190,7 +1190,7 @@ body.menu-open {
   min-height: 520px;
   padding: 80px clamp(20px, 4vw, 80px);
   border-bottom: 1px solid rgba(245, 194, 27, 0.2);
-  background: linear-gradient(90deg, rgba(7, 10, 13, 0.76) 0%, rgba(7, 10, 13, 0.32) 48%, rgba(7, 10, 13, 0.5) 100%), url("/site/img/hero.png") 68% center/cover no-repeat;
+  background: linear-gradient(90deg, rgba(7, 10, 13, 0.76) 0%, rgba(7, 10, 13, 0.32) 48%, rgba(7, 10, 13, 0.5) 100%), url("/site/img/hero.webp") 68% center/cover no-repeat;
 }
 
 .portfolio-hero > div {

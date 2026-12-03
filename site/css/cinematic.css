@@ -1,0 +1,71 @@
+/* Cinematic Customs — public pages only. Independent from the admin and SCSS build. */
+body.customs-v2{--v2-bg:#10171d;--v2-panel:#19242c;--v2-border:#34424a;--v2-muted:#c1c9ce;--v2-yellow:#e5b12d;--v2-gutter:clamp(20px,5vw,86px);background:#10171d;color:#f8f5ec}
+.customs-v2 .header{top:0;width:100%;max-width:none;z-index:50}
+.customs-v2 .header__inner{max-width:none;min-height:77px;grid-template-columns:auto 1fr;gap:40px;padding:13px var(--v2-gutter);border:0;border-bottom:1px solid #ffffff17;border-radius:0;background:#0a1119e8;box-shadow:none;backdrop-filter:blur(16px)}
+.customs-v2 .header__nav{justify-content:flex-end;gap:clamp(22px,3.8vw,60px)}
+.customs-v2 .header__nav-link{color:#f3f0e9;font-size:15px}
+.customs-v2 .header.scrolled{top:0}
+.customs-v2 .header__phone{display:none!important}
+.customs-v2 .header__burger{grid-column:2;justify-self:end}
+.customs-v2 .mobile-menu__dialog{background:#121d25}
+.customs-v2 :is(.hero__button--primary,.paint-demo__button,.request-form__button,.footer__button,.mobile-menu__button,.work-detail__cta a){background:#866018;border-color:#e5b12d;color:#fff}
+.customs-v2 :is(.hero__button--primary,.paint-demo__button,.request-form__button,.footer__button,.mobile-menu__button,.work-detail__cta a):hover{background:#a47621;color:#fff}
+.customs-v2 .cinematic-hero{position:relative;display:block;padding:0;min-height:0;height:auto;max-height:none;background:#0b1117;overflow:hidden;isolation:isolate}
+.customs-v2 .cinematic-hero::before,.customs-v2 .cinematic-hero::after{content:none}
+.cinematic-stage{position:relative;isolation:isolate;width:100%;height:clamp(440px,74svh,940px);overflow:hidden;background:#080b0f}
+.cinematic-poster,.cinematic-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 57%;border:0;max-width:none;max-height:none}
+.cinematic-video{opacity:0;pointer-events:none;transition:opacity .2s linear}
+.cinematic-hero.is-video-visible .cinematic-video{opacity:1}
+.cinematic-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#070c1266 0%,transparent 23%,transparent 72%,#0b1117 100%)}
+.cinematic-toggle{position:absolute;right:var(--v2-gutter);bottom:24px;z-index:2;min-height:44px;padding:10px 16px;border:1px solid #ffffff66;border-radius:3px;background:#0b1117c9;color:#fff;font:500 13px/1.2 Arial,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.cinematic-toggle:hover{border-color:var(--v2-yellow)}
+.cinematic-progress{position:absolute;bottom:0;left:var(--v2-gutter);right:var(--v2-gutter);height:2px;background:#ffffff20;opacity:0;transition:opacity .3s}
+.is-video-visible .cinematic-progress{opacity:1}.cinematic-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:#e5b12d}
+.cinematic-caption{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;width:100%;max-width:calc(var(--v2-max) + 2 * var(--v2-gutter));margin:0 auto;padding:12px var(--v2-gutter) clamp(30px,4vw,60px);z-index:3}
+.customs-v2 .cinematic-copy h1{font-size:clamp(36px,4.2vw,72px);line-height:1.04;letter-spacing:-.045em;margin:0;color:#f8f5ec;font-weight:700;text-transform:none;text-shadow:none}
+.cinematic-copy p{margin:14px 0 0;color:#c1c9ce;font-size:15px;line-height:1.5;max-width:560px}
+.customs-v2 .cinematic-caption .hero__actions{margin:0;flex-shrink:0;gap:10px}
+.customs-v2 .cinematic-caption .hero__button{min-height:52px;padding:12px 24px;border-radius:3px}
+/* Editorial photo layout instead of repeated grey UI tiles. */
+.customs-v2.index-v2 .services{padding-top:clamp(60px,8vw,112px)}
+.customs-v2.index-v2 .services__grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.customs-v2.index-v2 .services__card{grid-column:span 3;position:relative;display:flex;align-items:flex-end;justify-content:flex-start;min-height:clamp(225px,23vw,370px);padding:24px;isolation:isolate;border:0;border-radius:4px;background:#0d141a;overflow:hidden}
+.customs-v2.index-v2 .services__card:nth-child(3n+1){grid-column:span 6}
+.cinematic-service-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s cubic-bezier(.2,.65,.3,1)}
+.customs-v2.index-v2 .services__card::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070c11f5 0%,#070c1170 50%,#070c1108 90%);pointer-events:none}
+.customs-v2.index-v2 .services__card:hover .cinematic-service-photo{transform:scale(1.045)}
+.customs-v2.index-v2 .services__card:hover{background:#0d141a}
+.cinematic-service-copy{position:relative;pointer-events:none;max-width:420px;z-index:1}
+.customs-v2.index-v2 .services__card-title{font-size:clamp(21px,2.1vw,34px);line-height:1.1;margin-bottom:8px}
+.customs-v2.index-v2 .services__card-text{font-size:14px;color:#e3e3df;line-height:1.45}
+.customs-v2.index-v2 .services__card-link{z-index:3}
+.customs-v2.index-v2 .compare{max-width:none;background:#1a2934;padding-left:max(var(--v2-gutter),calc((100vw - var(--v2-max))/2));padding-right:max(var(--v2-gutter),calc((100vw - var(--v2-max))/2))}
+.customs-v2 .compare__frame{border:0;border-radius:4px}
+.customs-v2 .works-preview__card{background:#15212a;border-color:#3a4954;border-radius:4px}
+.customs-v2.index-v2 .paint-demo{max-width:none;background:linear-gradient(105deg,#142837,#0a131c 70%);padding-left:max(var(--v2-gutter),calc((100vw - var(--v2-max))/2));padding-right:max(var(--v2-gutter),calc((100vw - var(--v2-max))/2))}
+.customs-v2 .paint-demo__frame{border:1px solid #61738155;border-radius:4px;background:#0f1b24}
+.customs-v2 .paint-demo__stage{background:#0a1116}
+.customs-v2.index-v2 .process__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.customs-v2.index-v2 .process__card{position:relative;isolation:isolate;display:flex;justify-content:flex-end;min-height:clamp(250px,28vw,440px);padding:0;background:#121d25;border:0;border-radius:4px;overflow:hidden}
+.customs-v2.index-v2 .process__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.customs-v2.index-v2 .process__card::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#081019f5,transparent 90%)}
+.customs-v2.index-v2 .process__content{margin-top:auto;flex:0 0 auto;padding:24px;max-width:100%;background:none}
+.customs-v2.index-v2 .process__number{font-size:24px;color:#e5b12d;margin:0 0 10px}
+.customs-v2.index-v2 .process__card-title{font-size:clamp(24px,3vw,42px)}
+.customs-v2.index-v2 .process__text{color:#e0e5e8}
+.customs-v2.index-v2 .contact-lead{max-width:none;background:#1a2934;padding-left:max(var(--v2-gutter),calc((100vw - var(--v2-max))/2));padding-right:max(var(--v2-gutter),calc((100vw - var(--v2-max))/2))}
+.customs-v2 .contact-lead__panel,.customs-v2 .contact-lead__map{background:#101d27;border-color:#52616c;border-radius:4px}
+.customs-v2 :is(.request-form__input,.request-form__textarea){background:#0a151d;border-color:#4b606e}
+.customs-v2 .footer{background:#090f16}
+.customs-v2 .portfolio-work,.customs-v2 .work-detail__cta{background:#172630;border-color:#40505c}
+@media (max-width:1100px){.customs-v2 .cinematic-caption{align-items:flex-start;flex-direction:column;gap:20px}.customs-v2.index-v2 .services__card{padding:18px}}
+@media (max-width:920px){.customs-v2 .header__inner{min-height:66px;padding:10px var(--v2-gutter);grid-template-columns:1fr auto}.customs-v2 .cinematic-hero{padding-top:66px}.cinematic-stage{height:auto;aspect-ratio:16/9}.cinematic-poster,.cinematic-video{object-fit:contain;object-position:center}.cinematic-shade{background:linear-gradient(0deg,#0b1117,transparent 24%)}.cinematic-toggle{right:var(--v2-gutter);bottom:12px}.customs-v2.index-v2 .services__card{grid-column:span 6}.customs-v2.index-v2 .services__card:nth-child(3n+1){grid-column:span 6}}
+@media (max-width:600px){.customs-v2 .header__inner{min-height:62px}.customs-v2 .cinematic-hero{padding-top:62px}.cinematic-stage{aspect-ratio:16/10}.cinematic-poster,.cinematic-video{object-fit:contain}.cinematic-caption{padding-top:12px;gap:18px;padding-bottom:38px}.customs-v2 .cinematic-copy h1{font-size:clamp(28px,8.2vw,42px)}.cinematic-copy p{font-size:14px;margin-top:12px}.customs-v2 .cinematic-caption .hero__actions{width:100%;gap:8px}.customs-v2 .cinematic-caption .hero__button{padding:10px 8px;min-height:48px}.cinematic-toggle{min-height:40px;font-size:12px;bottom:7px}.customs-v2.index-v2 .services__grid{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.customs-v2.index-v2 .services__card,.customs-v2.index-v2 .services__card:nth-child(3n+1){grid-column:span 1;min-height:215px;padding:13px}.customs-v2.index-v2 .services__card:nth-child(3n+1){grid-column:span 2;min-height:245px}.customs-v2.index-v2 .services__card-title{font-size:20px}.customs-v2.index-v2 .services__card-text{font-size:12px}.customs-v2.index-v2 .process__grid{grid-template-columns:1fr}.customs-v2.index-v2 .process__card{min-height:270px}.customs-v2.index-v2 .process__content{padding:18px}}
+@media(prefers-reduced-motion:reduce){.cinematic-service-photo{transition:none!important}.cinematic-video{transition:none!important}}
+/* Keep the wall lettering and vehicle completely in the composition. */
+@media (min-width:921px){.customs-v2 .cinematic-hero{padding-top:82px}.cinematic-stage{height:clamp(440px,65svh,940px)}.cinematic-poster,.cinematic-video{object-position:50% 15%}}
+.customs-v2.index-v2 .services__card{flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left}
+.customs-v2.index-v2 .services__card-title,.customs-v2.index-v2 .services__card-text{text-align:left;overflow-wrap:normal;word-break:normal}
+.customs-v2.index-v2 .process__card{flex-direction:column;align-items:stretch;justify-content:flex-end}
+@media (max-width:380px){.customs-v2.index-v2 .services__card-title{font-size:17px}.customs-v2.index-v2 .services__card{padding:10px}}
+@media (min-width:921px){.cinematic-stage{height:clamp(470px,70svh,940px)}.cinematic-poster,.cinematic-video{object-position:50% 48%}.cinematic-shade{background:linear-gradient(180deg,#070c1233,transparent 18%,transparent 87%,#0b1117 100%)}.customs-v2 .cinematic-caption{padding-bottom:32px}.customs-v2 .cinematic-copy h1{font-size:clamp(36px,3.8vw,68px)}}

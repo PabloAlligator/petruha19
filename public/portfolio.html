@@ -1,78 +1,71 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Работы PETRUHA19: кузовной ремонт и покраска автомобилей в Абакане." />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
-    <link rel="canonical" href="https://petruha19.ru/portfolio" />
-    <link rel="icon" href="/site/img/customs.png" type="image/png" />
-    <link rel="stylesheet" href="/site/css/portfolio.min.css" />
-    <title>Наши работы — PETRUHA19</title>
-  </head>
-  <body>
-    <header class="header">
-      <div class="header__inner">
-        <a class="header__logo" href="/" aria-label="PETRUHA19 на главную"><span>ПЕТРУХА19</span><img src="/site/img/customs.png" alt="" /></a>
-        <nav class="header__nav" aria-label="Основная навигация">
-          <a class="header__nav-link" href="/#services">Услуги</a>
-          <a class="header__nav-link" href="/portfolio">Работы</a>
-          <a class="header__nav-link" href="/#paint-demo">Цвета</a>
-          <a class="header__nav-link" href="/#process">Как работаем</a>
-          <a class="header__nav-link" href="/#contacts">Контакты</a>
-        </nav>
-        <a class="header__phone" href="tel:+79235969509">Позвонить</a>
-        <button class="header__burger burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span></button>
-      </div>
-    </header>
+<head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700;800;900&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Работы PETRUHA19: кузовной ремонт и покраска автомобилей в Абакане." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<link href="https://petruha19.ru/portfolio" rel="canonical"/>
+<link href="/site/img/customs.png" rel="icon" type="image/png"/>
+<link href="/site/css/portfolio.min.css" rel="stylesheet"/>
+<title>Наши работы — PETRUHA19</title>
+<link href="/site/css/customs-v2.css" rel="stylesheet"/><link href="/site/css/cinematic.css" rel="stylesheet"/></head>
+<body class="customs-v2 portfolio-v2">
+<header class="header">
+<div class="header__inner">
+<a aria-label="PETRUHA19 на главную" class="header__logo" href="/"><span>ПЕТРУХА19</span><img alt="" src="/site/img/customs.webp"/></a>
+<nav aria-label="Основная навигация" class="header__nav">
+<a class="header__nav-link" href="/#services">Услуги</a>
+<a class="header__nav-link" href="/portfolio">Работы</a>
+<a class="header__nav-link" href="/#paint-demo">Цвета</a>
+<a class="header__nav-link" href="/#process">Как работаем</a>
+<a class="header__nav-link" href="/#contacts">Контакты</a>
+</nav>
 
-    <div class="mobile-menu-overlay" aria-hidden="true"></div>
-    <div class="mobile-menu" id="mobile-menu" inert>
-      <div class="mobile-menu__dialog" role="dialog" aria-modal="true" aria-label="Мобильное меню">
-        <div class="mobile-menu__head"><a class="mobile-menu__logo" href="/"><span>ПЕТРУХА19</span><img src="/site/img/customs.png" alt="" /></a><button class="mobile-menu__close" type="button" aria-label="Закрыть меню"><span></span><span></span></button></div>
-        <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
-          <a class="mobile-menu__link" href="/#services">Услуги</a><a class="mobile-menu__link" href="/portfolio">Работы</a><a class="mobile-menu__link" href="/#paint-demo">Цвета</a><a class="mobile-menu__link" href="/#process">Как работаем</a><a class="mobile-menu__link" href="/#contacts">Контакты</a>
-        </nav>
-        <div class="mobile-menu__info"><p class="mobile-menu__city">Абакан</p><a class="mobile-menu__phone" href="tel:+79235969509">Позвонить</a><a class="mobile-menu__button" href="/#lead">Оставить заявку</a></div>
-      </div>
-    </div>
-
-    <main class="portfolio-page">
-      <section class="portfolio-hero">
-        <div><span class="portfolio-hero__kicker">PETRUHA19 WORKS</span><h1>Машины<br />из бокса</h1><p>Реальные работы по кузовному ремонту и покраске. После — слева, До — справа.</p></div>
-      </section>
-      <section class="portfolio-catalog" aria-labelledby="portfolio-title">
-        <div class="portfolio-catalog__head"><div><span>Наши проекты</span><h2 id="portfolio-title">Работы</h2></div><p>Все опубликованные работы мастерской</p></div>
-        <div class="portfolio-catalog__grid" data-portfolio-grid></div>
-        <div class="portfolio-catalog__empty" data-portfolio-empty hidden>Опубликованные работы скоро появятся.</div>
-      </section>
-    </main>
-
-
-    <nav class="floating-actions" data-floating-actions aria-label="Быстрые действия">
-      <a class="floating-actions__button" href="/#lead" aria-label="Оставить заявку">
-        <img class="floating-actions__icon" src="/site/img/floating/booking2.png" alt="" />
-      </a>
-      <a class="floating-actions__button" href="tel:+79235969509" aria-label="Позвонить">
-        <img class="floating-actions__icon" src="/site/img/floating/phone2.png" alt="" />
-      </a>
-    </nav>
-
-    <footer class="footer" id="contacts">
-      <div class="footer__inner">
-        <div class="footer__main"><a class="footer__logo" href="/" aria-label="PETRUHA19 на главную"><span>ПЕТРУХА19</span><img src="/site/img/customs.png" alt="" loading="lazy" decoding="async" /></a><p class="footer__text">Покраска автомобилей, локальный ремонт, подбор цвета и восстановление кузова в Абакане. Адрес: ул. Аскизская, 146В.</p></div>
-        <nav class="footer__nav" aria-label="Навигация в подвале"><a href="/#services">Услуги</a><a href="/portfolio">Работы</a><a href="/#paint-demo">Цвета</a><a href="/#process">Как работаем</a><a href="/#contacts">Контакты</a></nav>
-        <div class="footer__contacts"><a class="footer__phone" href="tel:+79235969509">Позвонить</a><a class="footer__button" href="/#lead">Оставить заявку</a></div>
-      </div>
-      <div class="footer__bottom"><p>© 2026 PETRUHA19. Покраска автомобилей в Абакане.</p><a class="footer__policy" href="/privacy-policy.html">Политика конфиденциальности</a></div>
-    </footer>
-    <script src="/site/js/main.js" defer></script>
-    <script src="/site/js/portfolio.js" defer></script>
-  </body>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Открыть меню" class="header__burger burger" type="button"><span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span></button>
+</div>
+</header>
+<div aria-hidden="true" class="mobile-menu-overlay"></div>
+<div class="mobile-menu" id="mobile-menu" inert="">
+<div aria-label="Мобильное меню" aria-modal="true" class="mobile-menu__dialog" role="dialog">
+<div class="mobile-menu__head"><a class="mobile-menu__logo" href="/"><span>ПЕТРУХА19</span><img alt="" src="/site/img/customs.webp"/></a><button aria-label="Закрыть меню" class="mobile-menu__close" type="button"><span></span><span></span></button></div>
+<nav aria-label="Мобильная навигация" class="mobile-menu__nav">
+<a class="mobile-menu__link" href="/#services">Услуги</a><a class="mobile-menu__link" href="/portfolio">Работы</a><a class="mobile-menu__link" href="/#paint-demo">Цвета</a><a class="mobile-menu__link" href="/#process">Как работаем</a><a class="mobile-menu__link" href="/#contacts">Контакты</a>
+</nav>
+<div class="mobile-menu__info"><p class="mobile-menu__city">Абакан</p><a class="mobile-menu__phone" href="tel:+79235969509">Позвонить</a><a class="mobile-menu__button" href="/#lead">Оставить заявку</a></div>
+</div>
+</div>
+<main class="portfolio-page">
+<section class="portfolio-hero">
+<div><h1>Машины из бокса</h1><p>Реальные работы мастерской. После — слева, до — справа.</p></div>
+</section>
+<section aria-labelledby="portfolio-title" class="portfolio-catalog">
+<div class="portfolio-catalog__head"><h2 id="portfolio-title">Все работы</h2><div class="v2-filters"><label>Поиск<input data-work-search="" placeholder="Марка или модель" type="search"/></label><label>Услуга<select data-work-filter=""><option value="">Все услуги</option></select></label></div></div>
+<div class="portfolio-catalog__grid" data-portfolio-grid=""></div>
+<div class="portfolio-catalog__empty" data-portfolio-empty="" hidden="" role="status">Опубликованные работы скоро появятся.</div>
+</section>
+</main>
+<nav aria-label="Быстрые действия" class="floating-actions" data-floating-actions="">
+<a aria-label="Оставить заявку" class="floating-actions__button" href="/#lead">
+<img alt="" class="floating-actions__icon" src="/site/img/floating/booking2.png"/>
+</a>
+<a aria-label="Позвонить" class="floating-actions__button" href="tel:+79235969509">
+<img alt="" class="floating-actions__icon" src="/site/img/floating/phone2.png"/>
+</a>
+</nav>
+<footer class="footer" id="contacts">
+<div class="footer__inner">
+<div class="footer__main"><a aria-label="PETRUHA19 на главную" class="footer__logo" href="/"><span>ПЕТРУХА19</span><img alt="" decoding="async" loading="lazy" src="/site/img/customs.webp"/></a><p class="footer__text">Покраска автомобилей, локальный ремонт, подбор цвета и восстановление кузова в Абакане. Адрес: ул. Аскизская, 146В.</p></div>
+<nav aria-label="Навигация в подвале" class="footer__nav"><a href="/#services">Услуги</a><a href="/portfolio">Работы</a><a href="/#paint-demo">Цвета</a><a href="/#process">Как работаем</a><a href="/#contacts">Контакты</a></nav>
+<div class="footer__contacts"><a class="footer__phone" href="tel:+79235969509">Позвонить</a><a class="footer__button" href="/#lead">Оставить заявку</a></div>
+</div>
+<div class="footer__bottom"><p>© 2026 PETRUHA19. Покраска автомобилей в Абакане.</p><a class="footer__policy" href="/privacy-policy.html">Политика конфиденциальности</a></div>
+</footer>
+<script defer="" src="/site/js/main.js"></script>
+<script defer="" src="/site/js/portfolio.js"></script>
+</body>
 </html>

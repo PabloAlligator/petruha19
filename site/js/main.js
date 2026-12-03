@@ -146,57 +146,6 @@ const initHeader = () => {
   });
 };
 
-  const initHeroTilt = () => {
-    const hero = document.querySelector('.js-hero-tilt');
-
-    if (!hero) return;
-
-    const isDesktop = window.matchMedia('(pointer: fine)').matches;
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    if (!isDesktop || reducedMotion) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-
-    const movePower = 26;
-    const rotatePower = 5;
-    const smooth = 0.075;
-
-    const updateHero = () => {
-      currentX += (targetX - currentX) * smooth;
-      currentY += (targetY - currentY) * smooth;
-
-      hero.style.setProperty('--hero-x', `${currentX * movePower}px`);
-      hero.style.setProperty('--hero-y', `${currentY * movePower}px`);
-      hero.style.setProperty(
-        '--hero-rotate-x',
-        `${currentY * -rotatePower}deg`,
-      );
-      hero.style.setProperty('--hero-rotate-y', `${currentX * rotatePower}deg`);
-
-      requestAnimationFrame(updateHero);
-    };
-
-    hero.addEventListener('pointermove', (event) => {
-      const rect = hero.getBoundingClientRect();
-
-      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    });
-
-    hero.addEventListener('pointerleave', () => {
-      targetX = 0;
-      targetY = 0;
-    });
-
-    updateHero();
-  };
-
   const initCompareSliders = () => {
     const compares = document.querySelectorAll('.js-compare');
 
@@ -228,6 +177,7 @@ const initHeader = () => {
       };
 
       compare.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
         isDragging = true;
         compare.setPointerCapture(event.pointerId);
         setPosition(event.clientX);
@@ -248,7 +198,7 @@ const initHeader = () => {
       });
 
       handle.addEventListener('keydown', (event) => {
-        const current = Number(handle.getAttribute('aria-valuenow')) || 50;
+        const current = Number(handle.getAttribute('aria-valuenow') ?? 50);
         let next = current;
 
         if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
@@ -271,7 +221,7 @@ const initHeader = () => {
 
   const createWorksPreviewSlide = (work) => {
     const slide = document.createElement('div');
-    slide.className = 'swiper-slide works-preview__slide';
+    slide.className = 'works-preview__slide';
     const card = document.createElement('article');
     card.className = 'works-preview__card';
 
@@ -292,18 +242,13 @@ const initHeader = () => {
     before.src = work.before.imagePath;
     before.alt = work.before.alt || `${work.car} до ремонта`;
     before.loading = 'lazy';
-    const scan = document.createElement('span');
-    scan.className = 'works-preview__scan';
-    scan.setAttribute('aria-hidden', 'true');
-    media.append(after, before, scan);
+    media.append(after, before);
 
     const labels = document.createElement('div');
     labels.className = 'works-preview__labels';
     const service = document.createElement('span');
     service.textContent = work.service;
-    const year = document.createElement('i');
-    year.textContent = `'${String(new Date(work.createdAt).getFullYear()).slice(-2)}`;
-    labels.append(service, year);
+    labels.append(service);
 
     const states = document.createElement('div');
     states.className = 'works-preview__before-after';
@@ -332,92 +277,46 @@ const initHeader = () => {
     meta.append(duration, location);
     body.append(title, description, meta);
 
-    const arrow = document.createElement('span');
-    arrow.className = 'works-preview__arrow';
-    arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '→';
-    card.append(link, media, labels, states, body, arrow);
+    card.append(link, media, labels, states, body);
     slide.append(card);
     return slide;
   };
 
-  const initWorksSwiper = async () => {
-    const swiperElement = document.querySelector('.js-works-swiper');
-
-    if (!swiperElement) return;
-
-    const track = swiperElement.querySelector('.works-preview__track');
-
+  const initWorksCarousel = async () => {
+    const viewport = document.querySelector('.js-works-swiper');
+    if (!viewport) return;
+    const track = viewport.querySelector('.works-preview__track');
+    const prev = document.querySelector('.works-preview__control--prev');
+    const next = document.querySelector('.works-preview__control--next');
+    const sync = () => {
+      prev.disabled = viewport.scrollLeft <= 2;
+      next.disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 2;
+    };
+    const step = direction => {
+      if (window.P19ScrollWorksStep?.(direction)) return;
+      const slide = track.querySelector('.works-preview__slide');
+      if (!slide) return;
+      viewport.scrollBy({left: direction * (slide.getBoundingClientRect().width + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    viewport.addEventListener('scroll', sync, {passive:true});
+    window.addEventListener('resize', sync);
+    sync();
+    const status = text => {
+      const el = document.createElement('div');
+      el.className = 'works-preview__slide--empty'; el.setAttribute('role','status'); el.textContent = text;
+      track.replaceChildren(el);
+    };
     try {
-      const response = await fetch('/api/works?limit=12&featured=true', {
-        headers: { Accept: 'application/json' },
-      });
-
-      if (response.ok) {
-        const payload = await response.json();
-        const works = Array.isArray(payload.items) ? payload.items : [];
-
-        if (track) {
-          if (works.length) {
-            track.replaceChildren(...works.map(createWorksPreviewSlide));
-          } else {
-            const emptySlide = document.createElement('div');
-            emptySlide.className = 'swiper-slide works-preview__slide works-preview__slide--empty';
-            emptySlide.textContent = 'Новые работы скоро появятся';
-            track.replaceChildren(emptySlide);
-          }
-        }
-      }
-    } catch {
-      // Статические карточки остаются безопасным fallback при недоступном API.
-    }
-
-    if (typeof Swiper === 'undefined') return;
-
-    new Swiper(swiperElement, {
-      loop: true,
-      speed: 700,
-      slidesPerView: 5,
-      spaceBetween: 18,
-      grabCursor: true,
-      watchOverflow: true,
-      loopAdditionalSlides: 5,
-
-      autoplay: {
-        delay: 4200,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
-
-      navigation: {
-        prevEl: '.works-preview__control--prev',
-        nextEl: '.works-preview__control--next',
-      },
-
-      keyboard: {
-        enabled: true,
-        onlyInViewport: true,
-      },
-
-      breakpoints: {
-        0: {
-          slidesPerView: 2,
-          spaceBetween: 10,
-        },
-        560: {
-          slidesPerView: 2,
-          spaceBetween: 16,
-        },
-        760: {
-          slidesPerView: 3,
-          spaceBetween: 18,
-        },
-        1200: {
-          slidesPerView: 5,
-          spaceBetween: 18,
-        },
-      },
-    });
+      const response = await fetch('/api/works?limit=12&featured=true', {headers:{Accept:'application/json'}});
+      if (!response.ok) throw new Error('works_error');
+      const payload = await response.json();
+      const works = (Array.isArray(payload.items) ? payload.items : []).filter(w=>w.after?.imagePath && w.before?.imagePath);
+      if (works.length) track.replaceChildren(...works.map(createWorksPreviewSlide));
+      else status('Новые работы скоро появятся.');
+    } catch { status('Не удалось загрузить работы. Попробуйте обновить страницу.'); }
+    sync();
   };
 
   const initPaintDemo = () => {
@@ -431,6 +330,7 @@ const initHeader = () => {
 
     if (!car || !selectedName || !colorButtons.length) return;
 
+    let changeId = 0;
     colorButtons.forEach((button) => {
       button.addEventListener('click', () => {
         const carSrc = button.dataset.car;
@@ -440,14 +340,17 @@ const initHeader = () => {
 
         colorButtons.forEach((item) => {
           item.classList.remove('is-active');
+          item.setAttribute('aria-pressed', 'false');
         });
 
         button.classList.add('is-active');
+        button.setAttribute('aria-pressed', 'true');
         selectedName.textContent = colorName;
 
         car.classList.add('is-changing');
-
+        const id = ++changeId;
         window.setTimeout(() => {
+          if (id !== changeId) return;
           car.src = carSrc;
           car.alt = `Автомобиль в цвете ${colorName}`;
           car.classList.remove('is-changing');
@@ -499,7 +402,7 @@ const initHeader = () => {
     const setLoading = (state) => {
         isSending = state;
         submitButton.disabled = state;
-        buttonText.textContent = state ? 'ОТПРАВЛЯЕМ...' : 'ОТПРАВИТЬ ЗАЯВКУ';
+        buttonText.textContent = state ? 'Отправляем…' : 'Отправить заявку';
     };
 
     phoneInput.addEventListener('input', (event) => {
@@ -692,9 +595,15 @@ const initFloatingActions = () => {
 
   initHeader();
   initFloatingActions();
-  initHeroTilt();
+  // Static cinematic hero: no pointer-driven motion.
   initCompareSliders();
-  initWorksSwiper();
+  initWorksCarousel();
   initPaintDemo();
   initLeadForm();
+  const serviceSelect = document.getElementById('leadService');
+  const serviceMap = {'Полный окрас':'Полная покраска','Локальный ремонт':'Локальная покраска','Покраска элемента':'Покраска детали'};
+  if (serviceSelect) document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+    const value = serviceMap[link.dataset.service] || link.dataset.service;
+    if ([...serviceSelect.options].some(option => option.value === value)) serviceSelect.value = value;
+  }));
 });
